@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: cyber-bot-backend
+    ports:
+      - "8024:8024"
+    volumes:
+      - ./app:/app
+      - ./recordings:/recordings
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["python", "main.py"]
